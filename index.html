@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oikonomos - Finance Assistant | Dashboard</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Poppins & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:ital,wght@0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Folha de Estilos Externa -->
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="bg-[#F3F6FA] text-slate-800 antialiased">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+
+        <!-- SIDEBAR / MENU LATERAL -->
+        <aside class="w-full lg:w-64 bg-gradient-to-b from-[#0B2249] via-[#091B3A] to-[#061229] text-white flex flex-col justify-between p-5 shrink-0">
+            <div>
+                <!-- Logotipo Oikonomos -->
+                <div class="flex items-center gap-3 pb-6 mb-6 border-b border-white/10">                   
+                    <img src="./images/logo.png" alt="Logo Oikonomos" class="w-11 h-11 object-contain shrink-0">
+                    <div class="flex flex-col">
+                        <span class="brand-title">Oikonomos</span>
+                        <span class="brand-subtitle">finance assistant</span>
+                    </div>
+                </div>
+
+                <!-- Navegação Principal -->
+                <nav aria-label="Menu principal">
+                    <ul class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0">
+                        <li>
+                            <a href="#inicio" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm whitespace-nowrap">
+                                <i class="fa-solid fa-house w-5 text-center"></i>
+                                <span>Início</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#receitas" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100/80 hover:text-white hover:bg-white/10 text-sm whitespace-nowrap transition">
+                                <i class="fa-solid fa-money-bill-trend-up w-5 text-center"></i>
+                                <span>Receitas</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#despesas" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100/80 hover:text-white hover:bg-white/10 text-sm whitespace-nowrap transition">
+                                <i class="fa-solid fa-wallet w-5 text-center"></i>
+                                <span>Despesas</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#categorias" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100/80 hover:text-white hover:bg-white/10 text-sm whitespace-nowrap transition">
+                                <i class="fa-solid fa-tags w-5 text-center"></i>
+                                <span>Categorias</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#limites" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100/80 hover:text-white hover:bg-white/10 text-sm whitespace-nowrap transition">
+                                <i class="fa-solid fa-shield-halved w-5 text-center"></i>
+                                <span>Limites</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#investimentos" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100/80 hover:text-white hover:bg-white/10 text-sm whitespace-nowrap transition">
+                                <i class="fa-solid fa-arrow-trend-up w-5 text-center"></i>
+                                <span>Investimentos</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#configuracoes" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl text-blue-100/80 hover:text-white hover:bg-white/10 text-sm whitespace-nowrap transition">
+                                <i class="fa-solid fa-gear w-5 text-center"></i>
+                                <span>Configurações</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Card Informativo Inferior da Sidebar -->
+            <div class="hidden lg:block mt-8 p-4 rounded-2xl bg-gradient-to-br from-[#123570] to-[#0D2754] border border-blue-400/20">
+                <div class="w-9 h-9 rounded-lg bg-blue-500/30 flex items-center justify-center mb-3 text-cyan-300">
+                    <i class="fa-solid fa-chart-column"></i>
+                </div>
+                <h3 class="font-bold text-sm text-white mb-1">Planeje hoje o seu amanhã</h3>
+                <p class="text-xs text-blue-200/80 leading-relaxed">
+                    Organize suas finanças, conquiste seus objetivos e faça seu dinheiro trabalhar por você.
+                </p>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="flex-1 flex flex-col">
+
+            <!-- CABEÇALHO SUPERIOR -->
+            <header class="px-6 lg:px-8 pt-6 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                    <h1 class="text-2xl lg:text-3xl font-extrabold text-[#0F2347] tracking-tight">
+                        Olá, Greg! <span aria-hidden="true">👋</span>
+                    </h1>
+                    <p class="text-sm text-slate-500 mt-0.5">Aqui está um resumo da sua vida financeira.</p>
+                </div>
+
+                <div class="flex flex-col sm:items-end gap-2">
+                    <div class="flex items-center gap-3">
+                        <a href="#notificacoes" aria-label="Notificações" class="w-10 h-10 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-blue-600 shadow-sm transition">
+                            <i class="fa-regular fa-bell"></i>
+                        </a>
+                        <div class="flex items-center gap-2.5 bg-white px-3.5 py-1.5 rounded-full border border-slate-200/80 shadow-sm">
+                            <div class="w-7 h-7 rounded-full bg-[#0F2347] text-white flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                            <span class="text-sm font-semibold text-slate-700">Greg</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                        </div>
+                    </div>
+
+                    <!-- Período de Referência (mes_referencia / ano_referencia) -->
+                    <div class="inline-flex items-center gap-2 text-xs font-medium text-slate-600 bg-white/80 px-3 py-1 rounded-lg border border-slate-200/70">
+                        <i class="fa-regular fa-calendar text-blue-600"></i>
+                        <span>Dezembro de 2026</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ÁREA DE INDICADORES E VISUALIZAÇÕES -->
+            <main id="inicio" class="px-6 lg:px-8 pb-8 space-y-6">
+
+                <!-- 1. CARDS DE RESUMO (KPIs) -->
+                <section aria-label="Indicadores financeiros do mês" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+                    <!-- Card Saldo do Mês -->
+                    <article class="kpi-card bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-wallet"></i>
+                                </span>
+                                <h2 class="text-sm font-semibold text-slate-600">Saldo</h2>
+                            </div>
+                            <p class="text-2xl font-extrabold text-slate-900">R$ 2.040,00</p>
+                            <p class="text-xs font-semibold text-emerald-600 mt-1.5">
+                                ▲ +18% <span class="text-slate-400 font-normal">vs. mês anterior</span>
+                            </p>
+                        </div>
+                        
+                    </article>
+
+                    <!-- Card Receitas -->
+                    <article id="receitas" class="kpi-card bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-circle-arrow-down"></i>
+                                </span>
+                                <h2 class="text-sm font-semibold text-slate-600">Receitas</h2>
+                            </div>
+                            <p class="text-2xl font-extrabold text-slate-900">R$ 5.280,00</p>
+                            <p class="text-xs font-semibold text-emerald-600 mt-1.5">
+                                ▲ +12% <span class="text-slate-400 font-normal">vs. mês anterior</span>
+                            </p>
+                        </div>
+                        
+                    </article>
+
+                    <!-- Card Despesas -->
+                    <article id="despesas" class="kpi-card bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-receipt"></i>
+                                </span>
+                                <h2 class="text-sm font-semibold text-slate-600">Despesas</h2>
+                            </div>
+                            <p class="text-2xl font-extrabold text-slate-900">R$ 3.240,00</p>
+                            <p class="text-xs font-semibold text-rose-600 mt-1.5">
+                                ▼ -8% <span class="text-slate-400 font-normal">vs. mês anterior</span>
+                            </p>
+                        </div>
+                       
+                    </article>
+
+                    <!-- Card Investimentos -->
+                    <article id="investimentos" class="kpi-card bg-white rounded-2xl p-5 border border-slate-200/70 shadow-sm flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2.5 mb-3">
+                                <span class="w-8 h-8 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                </span>
+                                <h2 class="text-sm font-semibold text-slate-600">Investimentos</h2>
+                            </div>
+                            <p class="text-2xl font-extrabold text-slate-900">R$ 1.200,00</p>
+                            <p class="text-xs font-semibold text-emerald-600 mt-1.5">
+                                ▲ +10% <span class="text-slate-400 font-normal">total aplicado</span>
+                            </p>
+                        </div>
+                       
+                    </article>
+
+                </section>
+
+                <!-- 2. GRÁFICOS DE EVOLUÇÃO E DESPESAS POR CATEGORIA -->
+                <section aria-label="Análise gráfica financeira" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- Resumo Financeiro -->
+                    <article class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-sm flex flex-col justify-between">
+                        <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                                    <i class="fa-solid fa-chart-column"></i>
+                                </span>
+                                <div>
+                                    <h2 class="text-base font-bold text-slate-800">Resumo financeiro</h2>
+                                    <p class="text-xs text-slate-400">Evolução das receitas e despesas nos últimos 6 meses</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-4 text-xs font-medium">
+                                <span class="flex items-center gap-1.5 text-slate-600">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Receitas
+                                </span>
+                                <span class="flex items-center gap-1.5 text-slate-600">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span> Despesas
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-semibold">
+                                    6 meses
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico SVG de Evolução -->
+                        <div class="w-full overflow-x-auto pt-2">
+                            <svg viewBox="0 0 600 220" class="w-full h-52" role="img" aria-label="Gráfico de linhas mostrando receitas e despesas entre Julho e Dezembro">
+                                <g stroke="#E2E8F0" stroke-width="1">
+                                    <line x1="65" y1="25" x2="575" y2="25" />
+                                    <line x1="65" y1="57" x2="575" y2="57" />
+                                    <line x1="65" y1="89" x2="575" y2="89" />
+                                    <line x1="65" y1="121" x2="575" y2="121" />
+                                    <line x1="65" y1="153" x2="575" y2="153" />
+                                    <line x1="65" y1="185" x2="575" y2="185" />
+                                </g>
+
+                                <g fill="#64748B" font-size="11" text-anchor="end">
+                                    <text x="55" y="29">R$ 6.000</text>
+                                    <text x="55" y="61">R$ 5.000</text>
+                                    <text x="55" y="93">R$ 4.000</text>
+                                    <text x="55" y="125">R$ 3.000</text>
+                                    <text x="55" y="157">R$ 2.000</text>
+                                    <text x="55" y="189">R$ 1.000</text>
+                                </g>
+
+                                <!-- Receitas -->
+                                <path d="M 90 120 Q 135 100, 180 112 T 270 92 T 360 76 T 450 56 T 540 44 L 540 185 L 90 185 Z" fill="rgba(16, 185, 129, 0.12)" />
+                                <path d="M 90 120 Q 135 100, 180 112 T 270 92 T 360 76 T 450 56 T 540 44" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" />
+
+                                <!-- Despesas -->
+                                <path d="M 90 148 Q 135 134, 180 140 T 270 126 T 360 115 T 450 105 T 540 100 L 540 185 L 90 185 Z" fill="rgba(37, 99, 235, 0.12)" />
+                                <path d="M 90 148 Q 135 134, 180 140 T 270 126 T 360 115 T 450 105 T 540 100" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" />
+
+                                <circle cx="540" cy="44" r="4.5" fill="#10B981" stroke="#FFFFFF" stroke-width="2" />
+                                <circle cx="540" cy="100" r="4.5" fill="#2563EB" stroke="#FFFFFF" stroke-width="2" />
+
+                                <g fill="#475569" font-size="12" font-weight="600" text-anchor="middle">
+                                    <text x="90" y="208">Jul</text>
+                                    <text x="180" y="208">Ago</text>
+                                    <text x="270" y="208">Set</text>
+                                    <text x="360" y="208">Out</text>
+                                    <text x="450" y="208">Nov</text>
+                                    <text x="540" y="208">Dez</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </article>
+
+                                <!-- Despesas por Categoria -->
+                    <article id="categorias" class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-sm flex flex-col justify-between overflow-hidden">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                </span>
+                                <h2 class="text-base font-bold text-slate-800">Despesas por categoria</h2>
+                            </div>
+                            <a href="#ultimas-movimentacoes" class="text-xs font-semibold text-blue-600 hover:underline whitespace-nowrap">
+                                Ver detalhes →
+                            </a>
+                        </div>
+
+                        <!-- Container com barra de rolagem horizontal automática ao dar zoom -->
+                        <div class="category-scroll-x w-full overflow-x-auto pb-2 my-auto">
+                            <div class="min-w-[375px] flex items-center justify-between gap-5">
+                                <!-- Gráfico Donut em CSS -->
+                                <div class="donut-chart relative w-36 h-36 rounded-full flex items-center justify-center shrink-0">
+                                    <div class="w-24 h-24 rounded-full bg-white flex flex-col items-center justify-center text-center shadow-inner">
+                                        <span class="text-xs font-extrabold text-slate-800 whitespace-nowrap">R$ 3.240,00</span>
+                                        <span class="text-[11px] font-medium text-slate-400">Total</span>
+                                    </div>
+                                </div>
+
+                                <!-- Legenda de Categorias -->
+                                <ul class="flex-1 space-y-2.5 text-xs">
+                                    <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 whitespace-nowrap">
+                                        <span class="flex items-center gap-2 text-slate-700 font-medium">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB] shrink-0"></span> Moradia
+                                        </span>
+                                        <span class="text-slate-400 text-right">34%</span>
+                                        <span class="font-bold text-slate-800 text-right">R$ 1.101,60</span>
+                                    </li>
+                                    <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 whitespace-nowrap">
+                                        <span class="flex items-center gap-2 text-slate-700 font-medium">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#10B981] shrink-0"></span> Alimentação
+                                        </span>
+                                        <span class="text-slate-400 text-right">22%</span>
+                                        <span class="font-bold text-slate-800 text-right">R$ 712,80</span>
+                                    </li>
+                                    <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 whitespace-nowrap">
+                                        <span class="flex items-center gap-2 text-slate-700 font-medium">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B] shrink-0"></span> Transporte
+                                        </span>
+                                        <span class="text-slate-400 text-right">15%</span>
+                                        <span class="font-bold text-slate-800 text-right">R$ 486,00</span>
+                                    </li>
+                                    <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 whitespace-nowrap">
+                                        <span class="flex items-center gap-2 text-slate-700 font-medium">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#8B5CF6] shrink-0"></span> Lazer
+                                        </span>
+                                        <span class="text-slate-400 text-right">10%</span>
+                                        <span class="font-bold text-slate-800 text-right">R$ 324,00</span>
+                                    </li>
+                                    <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 whitespace-nowrap">
+                                        <span class="flex items-center gap-2 text-slate-700 font-medium">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#06B6D4] shrink-0"></span> Saúde
+                                        </span>
+                                        <span class="text-slate-400 text-right">8%</span>
+                                        <span class="font-bold text-slate-800 text-right">R$ 259,20</span>
+                                    </li>
+                                    <li class="grid grid-cols-[1fr_auto_auto] items-center gap-3 whitespace-nowrap">
+                                        <span class="flex items-center gap-2 text-slate-700 font-medium">
+                                            <span class="w-2.5 h-2.5 rounded-full bg-[#94A3B8] shrink-0"></span> Outros
+                                        </span>
+                                        <span class="text-slate-400 text-right">11%</span>
+                                        <span class="font-bold text-slate-800 text-right">R$ 356,40</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- 3. SEÇÃO INFERIOR: LIMITES, PERFIL DE INVESTIDOR E ÚLTIMAS MOVIMENTAÇÕES -->
+                <section aria-label="Limites, perfil e movimentações" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- Limites por Categoria (T_OIK_LIMITE) -->
+                    <article id="limites" class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </span>
+                                <h2 class="text-base font-bold text-slate-800">Limites por categoria</h2>
+                            </div>
+                            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg">
+                                Dezembro/2026
+                            </span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="text-[11px] font-semibold text-slate-400 border-b border-slate-100">
+                                        <th class="pb-2.5">Categoria</th>
+                                        <th class="pb-2.5">Limite</th>
+                                        <th class="pb-2.5">Gasto</th>
+                                        <th class="pb-2.5 text-right">Percentual</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-xs">
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center gap-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-house"></i>
+                                                </span>
+                                                <div class="w-full">
+                                                    <span class="font-bold text-slate-700 block mb-1">Moradia</span>
+                                                    <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                        <div class="h-full bg-blue-600 rounded-full w-[73%]"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 1.500,00</td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 1.101,60</td>
+                                        <td class="py-3 text-right font-bold text-slate-800">73%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center gap-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-utensils"></i>
+                                                </span>
+                                                <div class="w-full">
+                                                    <span class="font-bold text-slate-700 block mb-1">Alimentação</span>
+                                                    <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                        <div class="h-full bg-emerald-500 rounded-full w-[71%]"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 1.000,00</td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 712,80</td>
+                                        <td class="py-3 text-right font-bold text-slate-800">71%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center gap-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-car"></i>
+                                                </span>
+                                                <div class="w-full">
+                                                    <span class="font-bold text-slate-700 block mb-1">Transporte</span>
+                                                    <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                        <div class="h-full bg-amber-500 rounded-full w-[61%]"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 800,00</td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 486,00</td>
+                                        <td class="py-3 text-right font-bold text-slate-800">61%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center gap-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-violet-100 text-violet-600 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-gamepad"></i>
+                                                </span>
+                                                <div class="w-full">
+                                                    <span class="font-bold text-slate-700 block mb-1">Lazer</span>
+                                                    <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                        <div class="h-full bg-violet-500 rounded-full w-[54%]"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 600,00</td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 324,00</td>
+                                        <td class="py-3 text-right font-bold text-slate-800">54%</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3">
+                                            <div class="flex items-center gap-2.5">
+                                                <span class="w-7 h-7 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center shrink-0">
+                                                    <i class="fa-solid fa-heart-pulse"></i>
+                                                </span>
+                                                <div class="w-full">
+                                                    <span class="font-bold text-slate-700 block mb-1">Saúde</span>
+                                                    <div class="w-20 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                                        <div class="h-full bg-cyan-500 rounded-full w-[52%]"></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 500,00</td>
+                                        <td class="py-3 font-medium text-slate-600 whitespace-nowrap">R$ 259,20</td>
+                                        <td class="py-3 text-right font-bold text-slate-800">52%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <!-- Seu Perfil de Investidor -->
+                    <article class="lg:col-span-3 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-sm flex flex-col items-center justify-between text-center">
+                        <div class="w-full flex items-center gap-2.5 text-left">
+                            <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </span>
+                            <h2 class="text-base font-bold text-slate-800">Seu perfil de investidor</h2>
+                        </div>
+
+                        <div class="my-4">
+                            <svg viewBox="0 0 200 115" class="w-44 h-24 mx-auto" role="img" aria-label="Medidor de perfil de investidor indicando nível Moderado">
+                                <path d="M 20 100 A 80 80 0 0 1 65 28" fill="none" stroke="#93C5FD" stroke-width="18" />
+                                <path d="M 68 27 A 80 80 0 0 1 132 27" fill="none" stroke="#2563EB" stroke-width="18" />
+                                <path d="M 135 28 A 80 80 0 0 1 180 100" fill="none" stroke="#1E3A8A" stroke-width="18" />
+                                <polygon points="100,100 96,100 106,42" fill="#0F2347" />
+                                <circle cx="100" cy="100" r="6" fill="#0F2347" />
+                            </svg>
+
+                            <h3 class="text-lg font-extrabold text-slate-800 mt-1">Moderado</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                                Equilíbrio entre segurança e rentabilidade.
+                            </p>
+                        </div>
+
+                        <a href="#investimentos" class="text-xs font-semibold text-blue-600 hover:underline pt-3 border-t border-slate-100 w-full">
+                            Ver recomendação →
+                        </a>
+                    </article>
+
+                    <!-- Últimas Movimentações (Com barra de rolagem horizontal automática ao dar zoom) -->
+                    <article id="ultimas-movimentacoes" class="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-sm flex flex-col justify-between overflow-hidden">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-sm shrink-0">
+                                    <i class="fa-regular fa-clock"></i>
+                                </span>
+                                <h2 class="text-base font-bold text-slate-800">Últimas movimentações</h2>
+                            </div>
+                        </div>
+
+                        <div class="category-scroll-x w-full overflow-x-auto pb-2">
+                            <ul class="min-w-[310px] divide-y divide-slate-100 text-xs">
+                                <li class="py-2.5 flex items-center justify-between gap-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-circle-arrow-down"></i>
+                                        </span>
+                                        <div>
+                                            <p class="font-bold text-slate-800">Salário</p>
+                                            <p class="text-[11px] text-slate-400">26/12/2026</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-emerald-600">+ R$ 5.280,00</span>
+                                </li>
+
+                                <li class="py-2.5 flex items-center justify-between gap-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-cart-shopping"></i>
+                                        </span>
+                                        <div>
+                                            <p class="font-bold text-slate-800">Supermercado</p>
+                                            <p class="text-[11px] text-slate-400">24/12/2026</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-rose-600">- R$ 248,90</span>
+                                </li>
+
+                                <li class="py-2.5 flex items-center justify-between gap-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-gas-pump"></i>
+                                        </span>
+                                        <div>
+                                            <p class="font-bold text-slate-800">Posto de gasolina</p>
+                                            <p class="text-[11px] text-slate-400">20/12/2026</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-rose-600">- R$ 180,00</span>
+                                </li>
+
+                                <li class="py-2.5 flex items-center justify-between gap-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-landmark"></i>
+                                        </span>
+                                        <div>
+                                            <p class="font-bold text-slate-800">Investimento - Tesouro Direto</p>
+                                            <p class="text-[11px] text-slate-400">18/12/2026</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-rose-600">- R$ 500,00</span>
+                                </li>
+
+                                <li class="py-2.5 flex items-center justify-between gap-4 whitespace-nowrap">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                                            <i class="fa-solid fa-utensils"></i>
+                                        </span>
+                                        <div>
+                                            <p class="font-bold text-slate-800">Restaurante</p>
+                                            <p class="text-[11px] text-slate-400">15/12/2026</p>
+                                        </div>
+                                    </div>
+                                    <span class="font-bold text-rose-600">- R$ 89,90</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </article>
+
+                </section>
+            </main>
